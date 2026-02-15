@@ -1,0 +1,70 @@
+<div class="detail-container">
+  <header class="detail-header">
+    <a routerLink="/tasks" class="back-link">← Back to Tasks</a>
+    <h1>Task Details</h1>
+  </header>
+
+  <div *ngIf="task" class="task-detail-card">
+    <div class="task-status-bar" [class.completed]="task.completed">
+      <span class="status-text">{{ getStatusMessage() }}</span>
+    </div>
+
+    <div class="task-content">
+      <div class="title-section">
+        <h2 [class.completed]="task.completed">{{ task.title }}</h2>
+        <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
+          {{ task.priority | capitalize }} Priority
+        </span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Task ID</span>
+          <span class="info-value">#{{ task.id }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Created</span>
+          <span class="info-value">{{ task.createdAt | date:'medium' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Due Date</span>
+          <span class="info-value">{{ task.dueDate | date:'fullDate' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Status</span>
+          <span class="info-value" [class.completed-text]="task.completed">
+            {{ task.completed ? 'Completed' : 'In Progress' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="description-section">
+        <h3>Description</h3>
+        <p>{{ task.description }}</p>
+      </div>
+
+      <div class="action-section">
+        <button
+          class="action-button complete-button"
+          (click)="toggleCompletion()"
+        >
+          {{ task.completed ? '↺ Mark as Incomplete' : '✓ Mark as Complete' }}
+        </button>
+        
+        <button
+          class="action-button delete-button"
+          (click)="deleteTask()"
+        >
+          🗑 Delete Task
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!task" class="loading">
+    <p>Loading task details...</p>
+  </div>
+</div>
